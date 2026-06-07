@@ -1,0 +1,108 @@
+.svc {
+  padding: 80px 0 90px;
+  position: relative;
+  overflow: hidden;
+}
+
+.svc__curl {
+  position: absolute;
+  top: 20px; right: 0;
+  pointer-events: none; z-index: 0;
+}
+
+.svc__h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 5.8vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #1a1a1a;
+  margin-bottom: 52px;
+  position: relative; z-index: 1;
+}
+
+/* "can" green pill background */
+.svc__can {
+  background: var(--green-hl);
+  padding: 2px 12px 4px;
+  border-radius: 8px;
+  display: inline;
+}
+
+/* "offer" yellow zigzag underline */
+.svc__offer {
+  position: relative;
+  display: inline-block;
+}
+.svc__offer::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 4px;
+  background: var(--yellow-hl);
+  border-radius: 2px;
+}
+
+.svc__list {
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+
+.svc__row {
+  display: grid;
+  grid-template-columns: 190px 1fr 52px;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.2s, padding 0.2s;
+  border-radius: 6px;
+}
+.svc__row:hover {
+  background: #fafafa;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.svc__tag {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 300;
+  color: #aaa;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.svc__title {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+  font-weight: 400;
+  color: #1a1a1a;
+}
+
+.svc__arrow {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  color: #1a1a1a;
+  flex-shrink: 0;
+  transition: all 0.25s;
+}
+.svc__row:hover .svc__arrow {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+  transform: rotate(-45deg);
+}
+
+@media(max-width:768px){
+  .svc__row{ grid-template-columns:1fr auto; grid-template-rows:auto auto; gap:4px 16px; }
+  .svc__tag{ grid-column:1; grid-row:1; }
+  .svc__title{ grid-column:1; grid-row:2; font-size:1rem; }
+  .svc__arrow{ grid-column:2; grid-row:1/3; }
+  .svc__curl{ display:none; }
+}

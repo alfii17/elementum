@@ -1,0 +1,110 @@
+.pgsec {
+  padding: 40px 0 90px;
+  position: relative;
+}
+
+.pgsec__wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.pgsec__left {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 320px;
+}
+
+.pgsec__tri {
+  position: absolute;
+  background: #E8574A;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  z-index: 2;
+}
+.pgsec__tri--a {
+  width: 76px; height: 76px;
+  top: 10px; left: 10px;
+}
+.pgsec__tri--b {
+  width: 52px; height: 52px;
+  bottom: 10px; left: 0;
+  opacity: 0.8;
+}
+
+.pgsec__circ {
+  width: 295px; height: 295px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative; z-index: 1;
+  box-shadow: 0 16px 52px rgba(0,0,0,0.11);
+  flex-shrink: 0;
+}
+.pgsec__circ img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+
+.pgsec__right { position: relative; }
+
+.pgsec__h2 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.28;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.pgsec__hl {
+  position: relative;
+  display: inline-block;
+}
+.pgsec__hl::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 3px;
+  background: #F5E642;
+  border-radius: 2px;
+}
+
+.pgsec__p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: #777;
+  line-height: 1.85;
+  max-width: 360px;
+  margin-bottom: 22px;
+}
+
+.pgsec__link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: gap 0.25s;
+}
+.pgsec__link:hover { gap: 16px; }
+
+.pgsec__dash {
+  display: inline-block;
+  width: 44px; height: 1.5px;
+  background: #1a1a1a;
+  transition: width 0.25s;
+}
+.pgsec__link:hover .pgsec__dash { width: 62px; }
+
+@media (max-width: 900px) {
+  .pgsec__wrap { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .pgsec__p { max-width: 100%; }
+  .pgsec__left { order: -1; min-height: 260px; }
+  .pgsec__circ { width: 240px; height: 240px; }
+}
